@@ -1,3 +1,8 @@
 
 test-images
 test-output
+test-output-both
+test-output-conflict
+test-output-height-only
+test-output-width-only
+test-output-quality-round

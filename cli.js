@@ -28,13 +28,21 @@ const argv = yargs(hideBin(process.argv))
     quality: {
       alias: 'q',
       description: '压缩质量 (1-100)',
-      type: 'number',
-      default: 80,
+      type: 'string',
+      default: '80',
       coerce: (value) => {
-        if (value < 1 || value > 100) {
+        const numValue = parseFloat(value);
+        if (isNaN(numValue)) {
+          throw new Error('质量值必须是有效的数字');
+        }
+        const intValue = Math.round(numValue);
+        if (intValue < 1 || intValue > 100) {
           throw new Error('质量值必须在 1-100 之间');
         }
-        return value;
+        if (intValue !== numValue) {
+          console.log(`  ℹ️  质量值已四舍五入为整数: ${numValue} → ${intValue}`);
+        }
+        return intValue;
       }
     },
     maxWidth: {
@@ -44,16 +52,15 @@ const argv = yargs(hideBin(process.argv))
       default: null
     },
     maxHeight: {
-      alias: 'h',
+      alias: 'H',
       description: '最大高度',
       type: 'number',
       default: null
     }
   })
   .example('$0 process --input ./images --output ./output --format webp --quality 75 --maxWidth 800', '处理图片，最大宽度800，质量75，转换为WebP')
-  .example('$0 process -i ./images -o ./output -f jpeg -q 85 -h 600', '处理图片，最大高度600，质量85，转换为JPEG')
+  .example('$0 process -i ./images -o ./output -f jpeg -q 85 --maxHeight 600', '处理图片，最大高度600，质量85，转换为JPEG')
   .help()
-  .alias('help', 'h')
   .argv;
 
 async function main() {

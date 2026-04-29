@@ -32,31 +32,45 @@ function calculateNewDimensions(width, height, maxWidth, maxHeight) {
     return { width, height };
   }
   
-  let newWidth = width;
-  let newHeight = height;
+  let scaleRatio = 1;
   
-  const maxDimension = maxWidth || maxHeight;
-  
-  if (width > height) {
-    if (width > maxDimension) {
-      newWidth = maxDimension;
-      newHeight = Math.round((maxDimension / width) * height);
-    }
-  } else {
-    if (height > maxDimension) {
-      newHeight = maxDimension;
-      newWidth = Math.round((maxDimension / height) * width);
-    }
+  if (maxWidth && width > maxWidth) {
+    const widthRatio = maxWidth / width;
+    scaleRatio = Math.min(scaleRatio, widthRatio);
   }
   
+  if (maxHeight && height > maxHeight) {
+    const heightRatio = maxHeight / height;
+    scaleRatio = Math.min(scaleRatio, heightRatio);
+  }
+  
+  const newWidth = Math.round(width * scaleRatio);
+  const newHeight = Math.round(height * scaleRatio);
+  
   return { width: newWidth, height: newHeight };
+}
+
+function getUniqueOutputPath(outputDir, baseFilename, outputExtension) {
+  let outputPath = path.join(outputDir, `${baseFilename}${outputExtension}`);
+  let counter = 1;
+  
+  while (fs.existsSync(outputPath)) {
+    outputPath = path.join(outputDir, `${baseFilename}(${counter})${outputExtension}`);
+    counter++;
+  }
+  
+  if (counter > 1) {
+    console.log(`  ⚠️  检测到文件名冲突，输出文件名已添加序号: ${path.basename(outputPath)}`);
+  }
+  
+  return outputPath;
 }
 
 async function processImage(inputPath, outputDir, options) {
   const { format, quality, maxWidth, maxHeight } = options;
   const inputFilename = path.basename(inputPath, path.extname(inputPath));
   const outputExtension = format.toLowerCase() === 'webp' ? '.webp' : '.jpg';
-  const outputPath = path.join(outputDir, `${inputFilename}${outputExtension}`);
+  const outputPath = getUniqueOutputPath(outputDir, inputFilename, outputExtension);
   
   const image = sharp(inputPath);
   const metadata = await image.metadata();

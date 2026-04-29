@@ -16,7 +16,7 @@ const testImages = [
     height: 1080,
     format: 'jpeg',
     quality: 95,
-    description: '大尺寸横向图片 (1920x1080)'
+    description: '大尺寸横向图片 (1920x1080) - 宽度优先'
   },
   {
     name: 'large-portrait.png',
@@ -24,7 +24,7 @@ const testImages = [
     height: 1920,
     format: 'png',
     quality: 95,
-    description: '大尺寸纵向图片 (1080x1920)'
+    description: '大尺寸纵向图片 (1080x1920) - 高度优先'
   },
   {
     name: 'medium-image.jpg',
@@ -49,6 +49,22 @@ const testImages = [
     format: 'jpeg',
     quality: 85,
     description: '小尺寸图片 (600x400)'
+  },
+  {
+    name: 'conflict-test.jpg',
+    width: 800,
+    height: 600,
+    format: 'jpeg',
+    quality: 90,
+    description: '文件名冲突测试图片 - JPEG版本'
+  },
+  {
+    name: 'conflict-test.png',
+    width: 800,
+    height: 600,
+    format: 'png',
+    quality: 90,
+    description: '文件名冲突测试图片 - PNG版本 (同名不同后缀)'
   }
 ];
 
