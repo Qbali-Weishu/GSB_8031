@@ -1,0 +1,29 @@
+{
+  "name": "8031",
+  "version": "1.0.0",
+  "description": "批量图片处理工具 - 压缩、缩放、转换格式",
+  "main": "cli.js",
+  "bin": {
+    "image-proc": "./cli.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "image-proc": "node cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Qbali-Weishu/GSB_8031.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Qbali-Weishu/GSB_8031/issues"
+  },
+  "homepage": "https://github.com/Qbali-Weishu/GSB_8031#readme",
+  "dependencies": {
+    "sharp": "^0.34.5",
+    "yargs": "^17.7.2"
+  }
+}
